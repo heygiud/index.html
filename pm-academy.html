@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a2e;--paper:#f5f0e8;--paper2:#ede8dc;--cream:#faf7f2;--rust:#c0392b;--rust-l:#f5ddd9;--gold:#b8860b;--gold-l:#f5ead0;--teal:#1a6b72;--teal-l:#d0eaec;--sage:#3a7d44;--sage-l:#d4ead8;--plum:#6b3fa0;--border:#d5ccbc;--text:#2c2c3e;--muted:#7a7060;--sh:rgba(26,26,46,.1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(180,160,130,.07) 39px,rgba(180,160,130,.07) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(180,160,130,.07) 39px,rgba(180,160,130,.07) 40px);pointer-events:none;z-index:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1}
+
+/* HEADER */
+header{padding:52px 0 40px;border-bottom:2px solid var(--ink);margin-bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;animation:fadeIn .7s ease}
+.h-eye{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rust);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.h-eye::before{content:'';display:inline-block;width:24px;height:2px;background:var(--rust)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,70px);font-weight:900;line-height:.95;letter-spacing:-2px;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.edition{background:var(--ink);color:var(--paper);padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.9;min-width:150px}
+.edition strong{color:var(--gold);display:block;font-size:13px;margin-bottom:2px}
+
+/* NAV */
+.nav{display:flex;border-bottom:1px solid var(--border);margin-bottom:44px;overflow-x:auto;animation:fadeIn .5s .15s ease both}
+.nb{padding:15px 22px;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap;margin-bottom:-1px}
+.nb:hover{color:var(--ink)}
+.nb.on{color:var(--rust);border-bottom-color:var(--rust)}
+
+/* SECTIONS */
+.sec{display:none}
+.sec.on{display:block;animation:slideUp .3s ease}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.st{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink)}
+.sc{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);background:var(--paper2);padding:4px 12px;border-radius:20px;border:1px solid var(--border)}
+
+/* GLOSSARY */
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.tc{background:white;border:1px solid var(--border);border-left:4px solid transparent;border-radius:0 6px 6px 0;padding:16px 18px;cursor:pointer;transition:all .2s;box-shadow:0 1px 3px var(--sh)}
+.tc:hover{border-left-color:var(--rust);transform:translateX(2px)}
+.tc.op{border-left-color:var(--teal)}
+.tc-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.tc-t{font-weight:600;font-size:14px;color:var(--ink)}
+.tc-c{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:white;padding:2px 7px;border-radius:2px;flex-shrink:0}
+.tc-d{font-size:12px;color:var(--text);line-height:1.65;display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.tc.op .tc-d{display:block}
+.tc-hint{font-size:10px;color:var(--muted);margin-top:5px;font-family:'JetBrains Mono',monospace}
+.tc.op .tc-hint{display:none}
+
+/* FRAMEWORK */
+.fw-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}
+.fwf{padding:5px 13px;background:white;border:1px solid var(--border);border-radius:20px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted);cursor:pointer;transition:all .2s}
+.fwf:hover,.fwf.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fwl{display:flex;flex-direction:column;gap:14px}
+.fwi{background:white;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px var(--sh);transition:box-shadow .2s}
+.fwi:hover{box-shadow:0 4px 18px var(--sh)}
+.fwh{display:flex;cursor:pointer}
+.fws{width:5px;flex-shrink:0}
+.fwhc{flex:1;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:14px}
+.fwtg{display:flex;align-items:center;gap:12px}
+.fwic{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.fw-nm{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink)}
+.fw-sb{font-size:11px;color:var(--muted);margin-top:1px}
+.fw-mt{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fw-bd{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:20px}
+.fw-ch{font-size:16px;color:var(--muted);transition:transform .3s;margin-left:6px}
+.fwi.op .fw-ch{transform:rotate(180deg)}
+.fwb{display:none;padding:0 22px 22px 27px;border-top:1px solid var(--border)}
+.fwi.op .fwb{display:block;animation:fadeIn .3s ease}
+.fw-dm{font-size:13px;line-height:1.7;color:var(--text);margin-top:16px;margin-bottom:4px}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+@media(max-width:680px){.fw-grid{grid-template-columns:1fr}}
+.fw-sl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.fw-sl::after{content:'';flex:1;height:1px;background:var(--border)}
+.fwli{list-style:none}
+.fwli li{font-size:12px;line-height:1.55;padding:4px 0;border-bottom:1px dashed #eee;display:flex;gap:7px}
+.fwli li:last-child{border-bottom:none}
+.fwli li::before{content:'→';color:var(--muted);flex-shrink:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.pro,.con{padding:10px 13px;border-radius:5px;font-size:12px;line-height:1.5}
+.pro{background:var(--sage-l);border-left:3px solid var(--sage)}
+.con{background:var(--rust-l);border-left:3px solid var(--rust)}
+.pro strong{color:var(--sage);font-size:9px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
+.con strong{color:var(--rust);font-size:9px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
+.pro ul,.con ul{list-style:none}
+.pro ul li::before{content:'✓ '}
+.con ul li::before{content:'✗ '}
+.fw-rg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fw-rc{background:var(--paper2);padding:9px 11px;border-radius:4px;font-size:11px}
+.fw-rc strong{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.fw-al{display:flex;flex-direction:column;gap:5px}
+.fw-ar{display:flex;align-items:flex-start;gap:9px;background:var(--paper);padding:7px 11px;border-radius:4px;border:1px solid var(--border);font-size:11px}
+.fw-wt{width:100%;border-collapse:collapse;font-size:11px}
+.fw-wt td{padding:7px 9px;border:1px solid var(--border);vertical-align:top}
+.fw-wt tr:first-child td{background:var(--paper2);font-weight:600;font-size:10px}
+.fw-tools{display:flex;flex-wrap:wrap;gap:6px}
+.fw-tool{background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px}
+.fw-cr{display:inline-flex;align-items:center;gap:6px;background:var(--gold-l);border:1px solid var(--gold);color:var(--gold);padding:4px 11px;border-radius:4px;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:3px}
+.mr{margin-top:14px}
+.fw-bar2{margin-bottom:6px}
+.fw-row{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:11px}
+.fw-lbl{width:95px;flex-shrink:0;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px}
+.fw-tr{flex:1;background:var(--paper2);height:7px;border-radius:3px;overflow:hidden}
+.fw-fl{height:100%;border-radius:3px}
+.fw-vl{width:28px;text-align:right;font-weight:600;font-size:10px}
+
+/* KPI */
+.kw{overflow-x:auto;border-radius:7px;border:1px solid var(--border);box-shadow:0 2px 10px var(--sh)}
+.kt{width:100%;border-collapse:collapse;font-size:13px;background:white}
+.kt thead tr{background:var(--ink)}
+.kt th{padding:13px 16px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--paper);font-weight:400}
+.kt tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+.kt tbody tr:hover{background:var(--cream)}
+.kt td{padding:13px 16px;vertical-align:top;line-height:1.5}
+.kn{font-weight:600;font-size:13px;color:var(--ink)}
+.ka{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rust)}
+.kf{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);background:var(--teal-l);padding:3px 8px;border-radius:3px;display:inline-block}
+.ki{font-weight:600}.ki.g{color:var(--sage)}.ki.r{color:var(--muted)}
+
+/* FLASHCARD */
+.fc-a{max-width:580px;margin:0 auto}
+.fc-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
+.fc-b{background:white;border:1px solid var(--border);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:15px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px var(--sh)}
+.fc-b:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fc-dots{display:flex;gap:5px;align-items:center}
+.fc-dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:all .2s;cursor:pointer}
+.fc-dot.on{background:var(--rust);transform:scale(1.4)}
+.fc-scene{perspective:1100px;height:210px;margin-bottom:20px;cursor:pointer}
+.fc-inn{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.fc-inn.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;border-radius:10px;padding:32px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;box-shadow:0 3px 20px var(--sh)}
+.fc-front{background:linear-gradient(135deg,var(--ink),#271e50)}
+.fc-back{background:white;border:2px solid var(--teal);transform:rotateY(180deg)}
+.fc-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.fc-front .fc-lbl{color:rgba(255,255,255,.35)}
+.fc-back .fc-lbl{color:var(--teal)}
+.fc-txt{font-family:'Playfair Display',serif;line-height:1.35}
+.fc-front .fc-txt{font-size:18px;color:white;font-style:italic}
+.fc-back .fc-txt{font-size:14px;color:var(--text);font-family:'Outfit',sans-serif;font-weight:400}
+.fc-hint{font-size:10px;color:rgba(255,255,255,.25);margin-top:12px;font-family:'JetBrains Mono',monospace}
+.fc-ctr{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:center}
+
+/* QUIZ */
+.qs{max-width:660px;margin:0 auto;background:white;border-radius:10px;border:1px solid var(--border);box-shadow:0 4px 20px var(--sh);overflow:hidden}
+.qtop{background:var(--ink);padding:18px 26px;display:flex;align-items:center;gap:14px}
+.qpt{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.qpf{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.qpl{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap}
+.qsp{background:rgba(255,255,255,.1);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 11px;border-radius:20px}
+.qcont{padding:28px 26px}
+.qn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--rust);text-transform:uppercase;margin-bottom:8px}
+.qt{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.4;margin-bottom:22px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.ob{background:var(--cream);border:1.5px solid var(--border);border-radius:5px;padding:12px 16px;color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;text-align:left;cursor:pointer;transition:all .18s;line-height:1.5}
+.ob:hover:not(:disabled){border-color:var(--ink);background:white;transform:translateX(3px)}
+.ob.cor{border-color:var(--sage);background:var(--sage-l);color:var(--sage)}
+.ob.wr{border-color:var(--rust);background:var(--rust-l);color:var(--rust)}
+.qfb{background:var(--gold-l);border-left:4px solid var(--gold);padding:12px 15px;border-radius:0 5px 5px 0;font-size:13px;line-height:1.65;display:none;margin-bottom:14px}
+.qfb.on{display:block;animation:slideUp .3s ease}
+.qfoot{display:flex;justify-content:space-between;align-items:center}
+.bm{background:var(--ink);color:var(--paper);border:none;padding:11px 26px;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;border-radius:5px;cursor:pointer;transition:all .2s}
+.bm:hover:not(:disabled){background:var(--rust)}
+.bm:disabled{opacity:.35;cursor:not-allowed}
+.bg{background:transparent;color:var(--muted);border:1px solid var(--border);padding:11px 18px;font-family:'Outfit',sans-serif;font-size:13px;border-radius:5px;cursor:pointer;transition:all .2s}
+.bg:hover{border-color:var(--ink);color:var(--ink)}
+.qres{display:none;text-align:center;padding:44px 26px}
+.rc{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--ink)}
+.rh{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.rs{font-size:13px;color:var(--muted);max-width:360px;margin:0 auto 24px;line-height:1.6}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="h-eye">Modulo di Studio Professionale</div>
+    <h1>Project<br><em>Manager</em><br>Academy</h1>
+  </div>
+  <div class="edition">
+    <strong>Ed. 2025</strong>
+    5 moduli · 28 termini<br>
+    7 framework · 10 KPI<br>
+    12 flashcard · 12 quiz
+  </div>
+</header>
+<nav class="nav">
+  <button class="nb on" onclick="sw('gl',this)">01 · Glossario</button>
+  <button class="nb" onclick="sw('fw',this)">02 · Framework</button>
+  <button class="nb" onclick="sw('kp',this)">03 · KPI & EVM</button>
+  <button class="nb" onclick="sw('fc',this)">04 · Flashcard</button>
+  <button class="nb" onclick="sw('qz',this)">05 · Quiz</button>
+</nav>
+
+<section class="sec on" id="gl">
+  <div class="sh"><h2 class="st">Glossario Tecnico</h2><span class="sc">28 termini</span></div>
+  <div class="gg" id="gg"></div>
+</section>
+
+<section class="sec" id="fw">
+  <div class="sh"><h2 class="st">Metodologie & Framework</h2><span class="sc">7 metodologie</span></div>
+  <div class="fw-bar" id="fwfilters">
+    <button class="fwf on" onclick="ffilt('all',this)">Tutti</button>
+    <button class="fwf" onclick="ffilt('pred',this)">Predittivo</button>
+    <button class="fwf" onclick="ffilt('agile',this)">Agile</button>
+    <button class="fwf" onclick="ffilt('scale',this)">Scalato</button>
+    <button class="fwf" onclick="ffilt('std',this)">Standard</button>
+    <button class="fwf" onclick="ffilt('hybrid',this)">Ibrido</button>
+  </div>
+  <div class="fwl" id="fwl"></div>
+</section>
+
+<section class="sec" id="kp">
+  <div class="sh"><h2 class="st">KPI & Earned Value Management</h2><span class="sc">10 metriche</span></div>
+  <div class="kw"><table class="kt"><thead><tr><th>Metrica</th><th>Formula</th><th>Significato</th><th>Ideale</th></tr></thead><tbody id="kb"></tbody></table></div>
+</section>
+
+<section class="sec" id="fc">
+  <div class="sh"><h2 class="st">Flashcard</h2><span class="sc">12 carte</span></div>
+  <div class="fc-a">
+    <div class="fc-ctrl">
+      <button class="fc-b" onclick="fcn(-1)">←</button>
+      <div class="fc-dots" id="fcdots"></div>
+      <button class="fc-b" onclick="fcn(1)">→</button>
+    </div>
+    <div class="fc-scene" onclick="fcflip()">
+      <div class="fc-inn" id="fcinn">
+        <div class="fc-face fc-front"><div class="fc-lbl">Domanda</div><div class="fc-txt" id="fcq"></div><div class="fc-hint">· clicca per girare ·</div></div>
+        <div class="fc-face fc-back"><div class="fc-lbl">Risposta</div><div class="fc-txt" id="fca"></div></div>
+      </div>
+    </div>
+    <p class="fc-ctr" id="fcctr">1 di 12</p>
+  </div>
+</section>
+
+<section class="sec" id="qz">
+  <div class="sh"><h2 class="st">Quiz di Autovalutazione</h2><span class="sc">12 domande</span></div>
+  <div class="qs">
+    <div class="qtop">
+      <div class="qpt"><div class="qpf" id="qpf" style="width:0%"></div></div>
+      <span class="qpl" id="qpl">0/12</span>
+      <span class="qsp" id="qsp">✓ 0</span>
+    </div>
+    <div id="qmain" class="qcont">
+      <div class="qn" id="qn">Domanda 1 di 12</div>
+      <div class="qt" id="qtxt"></div>
+      <div class="opts" id="qopts"></div>
+      <div class="qfb" id="qfb"></div>
+      <div class="qfoot">
+        <button class="bg" onclick="qreset()">↺ Ricomincia</button>
+        <button class="bm" id="qnx" onclick="qnext()" disabled>Avanti →</button>
+      </div>
+    </div>
+    <div class="qres" id="qres">
+      <div class="rc" id="qrc"></div>
+      <div class="rh" id="qrh"></div>
+      <div class="rs" id="qrs"></div>
+      <button class="bm" onclick="qreset()">↺ Riprova</button>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+const GL=[
+  {t:"Scope",c:"Pianificazione",d:"L'insieme di tutto il lavoro da svolgere. Definisce cosa è incluso e cosa è escluso (scope exclusions). Cambiamenti non gestiti si chiamano 'scope creep'."},
+  {t:"WBS",c:"Pianificazione",d:"Work Breakdown Structure: decomposizione gerarchica del lavoro in Work Packages. La regola del 100%: la WBS deve coprire tutto e solo il lavoro del progetto."},
+  {t:"Stakeholder",c:"Comunicazione",d:"Chiunque possa influenzare o essere influenzato dal progetto: sponsor, team, clienti, fornitori, autorità. Il Registro Stakeholder documenta interessi, influenza e strategia di coinvolgimento."},
+  {t:"Milestone",c:"Schedulazione",d:"Punto di riferimento significativo con durata = 0. Indica il completamento di una fase o deliverable importante. Nel Gantt si rappresenta con un diamante."},
+  {t:"Critical Path",c:"Schedulazione",d:"La sequenza di attività più lunga che determina la durata minima del progetto. Le attività sul CP hanno Float = 0. Qualsiasi ritardo si trasferisce direttamente alla data di fine."},
+  {t:"Earned Value (EV)",c:"EVM",d:"Il valore del lavoro effettivamente completato, misurato in termini di budget pianificato. Formula: % completamento × BAC. Cuore dell'Earned Value Management."},
+  {t:"Float / Slack",c:"Schedulazione",d:"Total Float: ritardo ammissibile senza ritardare la fine progetto. Free Float: ritardo senza ritardare l'attività successiva. Attività critiche hanno Float = 0."},
+  {t:"Risk Register",c:"Rischi",d:"Documento che cataloga tutti i rischi con: probabilità, impatto, punteggio (P×I), owner, risposta pianificata e stato. Aggiornato durante tutto il ciclo di vita."},
+  {t:"Change Request",c:"Controllo",d:"Richiesta formale di modifica a scope, schedule, costi o qualità. Deve passare per il processo di Integrated Change Control prima di essere approvata dal CCB."},
+  {t:"RACI",c:"Organizzazione",d:"Matrice responsabilità: Responsible (esegue), Accountable (risponde — uno solo), Consulted (consultato prima), Informed (informato dopo). Previene ambiguità sui ruoli."},
+  {t:"Sprint",c:"Agile",d:"Iterazione a durata fissa (1-4 settimane) in Scrum. Il team consegna un incremento funzionante. Lo Sprint Goal è fisso; lo scope non dovrebbe cambiare una volta iniziato."},
+  {t:"Backlog",c:"Agile",d:"Lista prioritizzata di funzionalità e requisiti. Il Product Backlog è gestito dal Product Owner. Lo Sprint Backlog contiene gli item selezionati per lo Sprint corrente."},
+  {t:"Baseline",c:"Controllo",d:"Il piano approvato (scope, schedule, costi) usato come riferimento per misurare variazioni. Si modifica solo tramite Change Control formale. Include: Scope, Schedule e Cost Baseline."},
+  {t:"PMBOK",c:"Standard",d:"Project Management Body of Knowledge del PMI. La 7ª edizione (2021) introduce 12 Principi e 8 Domini di Performance, diventando agnostica rispetto all'approccio predittivo o agile."},
+  {t:"Kanban",c:"Agile",d:"Sistema visivo per gestire il flusso di lavoro. Principio chiave: limitare il WIP (Work In Progress) per massimizzare il throughput e ridurre il lead time. Nessuna iterazione fissa."},
+  {t:"Deliverable",c:"Pianificazione",d:"Qualsiasi prodotto, risultato o capacità unica e verificabile prodotta per completare un processo, fase o progetto. Può essere tangibile (documento) o intangibile (servizio)."},
+  {t:"SPI",c:"EVM",d:"Schedule Performance Index = EV/PV. Efficienza temporale. SPI > 1: in anticipo; SPI < 1: in ritardo. SPI = 0.85 → per ogni ora pianificata si avanza 0,85 ore di lavoro."},
+  {t:"CPI",c:"EVM",d:"Cost Performance Index = EV/AC. Efficienza di costo. CPI > 1: sotto budget; CPI < 1: sopra budget. È il KPI più predittivo del risultato economico finale."},
+  {t:"Issue Log",c:"Controllo",d:"Registro dei problemi attivi che richiedono attenzione immediata (diversi dai rischi, che sono futuri). Ogni issue ha owner, priorità, data apertura e risoluzione target."},
+  {t:"Gate Review",c:"Processo",d:"Punto decisionale formale tra fasi (Phase Gate). Si decide: Go (procedi), No Go (ferma) o Redirige. Garantisce che ogni fase soddisfi criteri prima di investire nella successiva."},
+  {t:"Velocity",c:"Agile",d:"Story points completati in uno Sprint (media degli ultimi 3-5). Usata per pianificare release future: 200 story points ÷ velocity 40 = ~5 Sprint per completare."},
+  {t:"Definition of Done",c:"Agile",d:"Criterio condiviso su quando una User Story è completata. Include tipicamente: codice scritto, code review, test unitari, documentazione aggiornata, approvazione QA."},
+  {t:"Lessons Learned",c:"Chiusura",d:"Conoscenze acquisite documentate per migliorare i progetti futuri. Raccolte nelle retrospettive (Agile) e alla chiusura. Diventano parte del repository organizzativo."},
+  {t:"ETC / EAC",c:"EVM",d:"Estimate to Complete (ETC): costo per finire il lavoro rimanente. Estimate at Completion (EAC): costo totale previsto = AC + ETC. Formula EVM: EAC = BAC / CPI."},
+  {t:"Kick-off Meeting",c:"Avvio",d:"Riunione formale di avvio dove si presentano obiettivi, scope, team e piano ad alto livello a tutti gli stakeholder. Segna l'inizio ufficiale dell'esecuzione del progetto."},
+  {t:"Resource Leveling",c:"Schedulazione",d:"Tecnica per risolvere conflitti di risorse spostando o allungando attività, senza superare la disponibilità delle risorse. Può estendere la data di fine del progetto."},
+  {t:"MoSCoW",c:"Prioritizzazione",d:"Must Have (indispensabili), Should Have (importanti ma non critici), Could Have (desiderabili se c'è capacità), Won't Have (esclusi per questa release)."},
+  {t:"PMO",c:"Organizzazione",d:"Project Management Office: standardizza processi di PM, fornisce governance, template e supporto. Tipi: Supportive (consulenza), Controlling (compliance), Directive (gestione diretta)."}
+];
+
+const FW=[
+  {id:"wf",tipo:"pred",col:"#c0392b",ic:"🌊",nm:"Waterfall",sb:"Approccio Sequenziale Predittivo",bd:"Predittivo",
+   desc:"Il modello a cascata organizza il progetto in fasi sequenziali rigide. Ogni fase deve essere completamente chiusa prima di avviare la successiva. Ideale quando i requisiti sono stabili e ben documentati fin dall'inizio.",
+   fasi:["Analisi dei Requisiti → documento SRS firmato","Design del sistema (architettura, database, UI)","Sviluppo e codifica","Test e QA (integration test, UAT)","Deploy e go-live","Manutenzione e supporto post-lancio"],
+   ruoli:[{r:"Project Manager",d:"Pianifica, controlla e coordina tutte le fasi"},{r:"Business Analyst",d:"Raccoglie e documenta i requisiti"},{r:"Team Lead",d:"Guida il team tecnico"},{r:"QA Manager",d:"Garantisce la qualità dei deliverable"}],
+   arti:[{i:"📋",n:"Project Charter",d:"Documento formale di avvio"},{i:"📊",n:"Gantt Chart",d:"Schedulazione dettagliata"},{i:"📄",n:"SRS Document",d:"Software Requirements Specification"},{i:"✅",n:"Test Plan",d:"Strategia e casi di test"}],
+   pro:["Pianificazione completa e dettagliata","Facile da monitorare con milestone chiare","Documentazione esaustiva","Ideale per contratti a prezzo fisso","Scope e budget definiti dall'inizio"],
+   con:["Scarsa flessibilità ai cambiamenti","Il cliente vede il prodotto solo alla fine","Bug scoperti tardi costano molto di più","Inadatto a requisiti incerti","Rischio di consegnare qualcosa di obsoleto"],
+   quando:[["Usa quando…","Evita quando…"],["Requisiti stabili e ben definiti","Requisiti incerti o evolutivi"],["Progetto con scadenza e budget fissi","Il cliente non sa ancora cosa vuole"],["Settore regolamentato (sanità, difesa)","Mercato o tecnologia in rapida evoluzione"]],
+   tools:["MS Project","Primavera P6","Smartsheet","Monday.com"],
+   cert:"PMP (PMI) · CAPM · PRINCE2",
+   metrics:[{l:"Struttura",v:95},{l:"Flessibilità",v:15},{l:"Documentazione",v:90},{l:"Velocità",v:30},{l:"Adatt.cambi",v:10}],
+   case:"Costruzione di un ponte, sistema ERP per ente pubblico, progetto di compliance normativa."
+  },
+  {id:"sc",tipo:"agile",col:"#1a6b72",ic:"🔄",nm:"Scrum",sb:"Framework Agile a Iterazioni",bd:"Agile",
+   desc:"Il framework Agile più diffuso al mondo. Organizza il lavoro in Sprint di 1-4 settimane con cerimonie definite e tre ruoli fondamentali. Consegna valore in modo incrementale, adattandosi ai feedback del cliente.",
+   fasi:["Product Backlog Refinement (grooming continuo)","Sprint Planning (Sprint Goal + Sprint Backlog)","Daily Scrum / Standup (15 min ogni giorno)","Sviluppo dell'incremento durante lo Sprint","Sprint Review (demo al cliente/stakeholder)","Sprint Retrospective (miglioramento processo)"],
+   ruoli:[{r:"Product Owner",d:"Gestisce e prioritizza il Product Backlog, voce del cliente"},{r:"Scrum Master",d:"Facilita il processo, rimuove impedimenti, coach del team"},{r:"Development Team",d:"Cross-functional, auto-organizzato, 3-9 persone"},{r:"Stakeholder",d:"Partecipa alle Sprint Review, fornisce feedback"}],
+   arti:[{i:"📝",n:"Product Backlog",d:"Lista ordinata di tutto il lavoro da fare"},{i:"⚡",n:"Sprint Backlog",d:"Item selezionati + piano per realizzarli"},{i:"🚀",n:"Incremento",d:"Versione funzionante e rilasciabile"},{i:"📈",n:"Burndown Chart",d:"Lavoro rimanente nello Sprint"}],
+   pro:["Feedback rapido e continuo dal cliente","Alta adattabilità ai cambiamenti","Trasparenza totale del progresso","Miglioramento continuo del processo","Team motivato e auto-organizzato"],
+   con:["Difficile stimare costi/tempi totali","Richiede commitment costante del cliente","Non adatto a team > 9 persone senza scaling","Scope creep se il PO non gestisce bene","Le cerimonie possono sembrare overhead"],
+   quando:[["Usa quando…","Evita quando…"],["Requisiti incerti o evolutivi","Requisiti fissi e ben documentati"],["Il cliente può partecipare attivamente","Il cliente è assente o non disponibile"],["Team co-locato o con buoni tool digitali","Contratto a prezzo fisso con scope rigido"]],
+   tools:["Jira","Linear","Azure DevOps","Trello","Notion"],
+   cert:"CSM (Scrum Alliance) · PSM (Scrum.org) · SAFe Scrum Master",
+   metrics:[{l:"Struttura",v:60},{l:"Flessibilità",v:85},{l:"Documentazione",v:40},{l:"Velocità",v:80},{l:"Adatt.cambi",v:90}],
+   case:"Sviluppo app mobile, piattaforma e-commerce, prodotto SaaS in crescita, team startup."
+  },
+  {id:"kb",tipo:"agile",col:"#b8860b",ic:"🗂️",nm:"Kanban",sb:"Gestione del Flusso Continuo",bd:"Agile / Lean",
+   desc:"Metodo Lean per visualizzare e ottimizzare il flusso di lavoro. Nessuna iterazione fissa. Il principio chiave è limitare il WIP per ridurre i tempi di attesa e aumentare il throughput.",
+   fasi:["Visualizza il flusso di lavoro sulla board","Definisci le colonne (stati del processo)","Imposta limiti WIP per ogni colonna","Gestisci il flusso e identifica i colli di bottiglia","Analizza metriche (Cycle Time, Lead Time, CFD)","Migliora continuamente il processo (Kaizen)"],
+   ruoli:[{r:"Service Delivery Mgr",d:"Garantisce il flusso e rimuove blocchi"},{r:"Service Request Mgr",d:"Gestisce priorità e nuovi item in entrata"},{r:"Team Member",d:"Esegue il lavoro, muove le card sulla board"},{r:"Flow Master",d:"Opzionale: ottimizza il processo Kanban"}],
+   arti:[{i:"🗃️",n:"Kanban Board",d:"Visualizzazione del flusso con colonne e card"},{i:"📊",n:"Cumulative Flow Diagram",d:"Flusso di lavoro nel tempo"},{i:"⏱️",n:"Cycle Time Chart",d:"Tempo medio per completare un item"},{i:"🔢",n:"WIP Limits",d:"Limite massimo di item per colonna"}],
+   pro:["Flusso continuo, nessuna interruzione","Priorità modificabili in real-time","Trasparenza visiva immediata","Riduce i colli di bottiglia","Adatto a team di supporto/operations"],
+   con:["Senza WIP limits diventa una to-do list","Nessuna scadenza definita → difficile pianificare","Meno struttura = rischio disorganizzazione","Non adatto a progetti complessi con scadenza","Difficile calcolare ETA per deliverable"],
+   quando:[["Usa quando…","Evita quando…"],["Lavoro operativo continuo (supporto, bug fixing)","Progetto con scadenza fissa e rilascio definito"],["Richieste arrivano in modo imprevedibile","Team ha bisogno di struttura e sprint goal"],["Team maturo e auto-organizzato","Nuovo team che ha bisogno di guidance"]],
+   tools:["Trello","Jira (Kanban board)","Linear","Notion","GitHub Projects"],
+   cert:"KMP I/II (Kanban University) · AKT (Accredited Kanban Trainer)",
+   metrics:[{l:"Struttura",v:30},{l:"Flessibilità",v:95},{l:"Documentazione",v:25},{l:"Velocità",v:75},{l:"Adatt.cambi",v:98}],
+   case:"Team IT operations, helpdesk support, team marketing con richieste continue."
+  },
+  {id:"p2",tipo:"pred",col:"#4a2c8a",ic:"👑",nm:"PRINCE2",sb:"PRojects IN Controlled Environments",bd:"Predittivo / Governance",
+   desc:"Framework process-based sviluppato in UK, molto diffuso nel settore pubblico europeo. Si basa su 7 Principi, 7 Temi e 7 Processi. L'elemento distintivo è la Business Case continuamente giustificata.",
+   fasi:["Starting Up a Project (SU) — pre-progetto","Initiating a Project (IP) — avvio formale","Directing a Project (DP) — supervisione Board","Controlling a Stage (CS) — gestione fasi","Managing Product Delivery (MP) — esecuzione","Managing Stage Boundary (SB) — passaggio fasi","Closing a Project (CP) — chiusura formale"],
+   ruoli:[{r:"Project Board",d:"Executive + Senior User + Senior Supplier"},{r:"Project Manager",d:"Gestione day-by-day, resoconti al Board"},{r:"Team Manager",d:"Gestisce il lavoro del team tecnico"},{r:"Project Assurance",d:"Verifica indipendente per il Project Board"}],
+   arti:[{i:"💼",n:"Business Case",d:"Giustificazione continua del valore"},{i:"📋",n:"PID",d:"Project Initiation Document, 'contratto interno'"},{i:"📊",n:"Stage Plan",d:"Piano dettagliato della fase corrente"},{i:"⚠️",n:"Exception Report",d:"Segnalazione uscita dalle tolerance"}],
+   pro:["Governance molto forte e chiara","Scalabile a qualsiasi dimensione","Business Case sempre verificata","Separazione chiara direction/management","Molto usato in UK, Europa, PA"],
+   con:["Documentazione pesante e burocrazia","Curva di apprendimento elevata","Meno adatto a piccoli team agili","Il focus su processi può rallentare","Costoso da implementare correttamente"],
+   quando:[["Usa quando…","Evita quando…"],["Progetto in organizzazione pubblica UK/EU","Startup o piccola impresa agile"],["Hai bisogno di governance e audit trail","Progetto breve e informale"],["Budget elevato e alta visibilità","Cultura aziendale Agile consolidata"]],
+   tools:["MS Project","Planview","Jira","Confluence"],
+   cert:"PRINCE2 Foundation · PRINCE2 Practitioner · PRINCE2 Agile",
+   metrics:[{l:"Struttura",v:98},{l:"Flessibilità",v:35},{l:"Documentazione",v:95},{l:"Velocità",v:25},{l:"Adatt.cambi",v:20}],
+   case:"Programma NHS nel Regno Unito, progetto infrastrutturale UE, gara d'appalto pubblica."
+  },
+  {id:"sf",tipo:"scale",col:"#1a5276",ic:"🏗️",nm:"SAFe",sb:"Scaled Agile Framework",bd:"Agile Scalato",
+   desc:"Il framework più diffuso per scalare l'Agile a livello enterprise. Coordina decine di team Agile attraverso l'Agile Release Train (ART). L'evento centrale è il PI Planning, sincronizzazione trimestrale di tutto il programma.",
+   fasi:["Portfolio Level: strategia e value streams","Program Level: PI Planning (ogni ~10 settimane)","Team Level: Sprint di 2 settimane","System Demo ogni Sprint","Inspect & Adapt alla fine di ogni PI","Business Agility: cultura e leadership Lean-Agile"],
+   ruoli:[{r:"Release Train Engineer",d:"'Scrum Master' dell'ART, facilita il PI Planning"},{r:"Product Management",d:"Gestisce il Program Backlog e la vision"},{r:"System Architect",d:"Definisce l'architettura condivisa"},{r:"Business Owner",d:"Stakeholder chiave con accountability"}],
+   arti:[{i:"🗺️",n:"PI Objectives",d:"Obiettivi del Program Increment per team"},{i:"🚂",n:"Program Board",d:"Dipendenze tra i team dell'ART"},{i:"📊",n:"Portfolio Kanban",d:"Visibilità sulle iniziative a portfolio"},{i:"📈",n:"Cumulative Flow",d:"Metriche di flusso a livello programma"}],
+   pro:["Coordina decine di team su un prodotto","Allinea business e tecnologia","Cadenza prevedibile (PI = ~quarter)","Riduce dipendenze inter-team","Buon supporto a DevOps e CD"],
+   con:["Molto complesso da implementare","Richiede trasformazione culturale profonda","Costo elevato di formazione","Rischio di creare burocrazia Agile","Non adatto a piccole organizzazioni"],
+   quando:[["Usa quando…","Evita quando…"],["5+ team Agile sullo stesso prodotto","Team singolo o piccola organizzazione"],["Necessità di coordinamento complesso","Agilità emergente, fase iniziale"],["Executive commitment alla trasformazione","Budget limitato per formazione/coaching"]],
+   tools:["Jira Align","Rally (Broadcom)","Azure DevOps","VersionOne"],
+   cert:"SAFe Agilist (SA) · SAFe Scrum Master (SSM) · SAFe POPM · RTE",
+   metrics:[{l:"Struttura",v:80},{l:"Flessibilità",v:65},{l:"Documentazione",v:70},{l:"Velocità",v:60},{l:"Adatt.cambi",v:70}],
+   case:"Trasformazione Agile in banca, piattaforma automotive, programma enterprise con 15+ team."
+  },
+  {id:"pb",tipo:"std",col:"#1e8449",ic:"📚",nm:"PMBOK Guide",sb:"Standard PMI — 7ª Edizione (2021)",bd:"Standard Globale",
+   desc:"Non è una metodologia prescrittiva ma uno standard globale. La 7ª edizione introduce 12 Principi di PM e 8 Domini di Performance, diventando agnostica rispetto all'approccio (predittivo, agile o ibrido).",
+   fasi:["12 Principi: Stewardship, Team, Stakeholder, Valore, Pensiero sistemico…","8 Domini di Performance: Stakeholder, Team, Approccio, Pianificazione, Lavoro, Consegna, Misurazione, Incertezza","Modelli, Metodi e Artefatti (MMA): sezione pratica","Tailoring: adattare l'approccio al contesto specifico","Performance Domains sostituiscono i 10 Knowledge Areas"],
+   ruoli:[{r:"Project Manager",d:"Applica principi e domini al contesto specifico"},{r:"Project Sponsor",d:"Fornisce risorse, autorità e supporto executive"},{r:"PMO",d:"Standardizza pratiche e governance nell'organizzazione"},{r:"Stakeholder",d:"Tutti i soggetti coinvolti nel progetto"}],
+   arti:[{i:"📋",n:"Project Charter",d:"Autorizza formalmente il progetto"},{i:"📊",n:"Project Management Plan",d:"Documento ombrello di tutti i piani"},{i:"⚠️",n:"Risk Register",d:"Catalogo di tutti i rischi identificati"},{i:"📈",n:"Status Report",d:"Aggiornamento periodico per stakeholder"}],
+   pro:["Riconosciuto globalmente in tutti i settori","Base per la certificazione PMP (500k+ certificati)","Framework agnostico (predittivo + agile)","Vocabolario comune universale","Aggiornato con la 7ª edizione (2021)"],
+   con:["Non è una metodologia pronta all'uso","Richiede tailoring per ogni progetto","Volume elevato di materiale","La 7ª ed. è meno prescrittiva della 6ª","Può sembrare astratto senza esperienza pratica"],
+   quando:[["Usa come riferimento quando…","Non è necessario quando…"],["Vuoi ottenere la certificazione PMP","Cerchi una metodologia step-by-step"],["Hai bisogno di un linguaggio comune","Lavori in un contesto Agile puro maturo"],["Definisci standard per il PMO aziendale","Il progetto è molto semplice e informale"]],
+   tools:["MS Project","Primavera","Jira","Smartsheet","Qualsiasi tool PM"],
+   cert:"PMP · CAPM · PMI-ACP · PMI-RMP",
+   metrics:[{l:"Struttura",v:75},{l:"Flessibilità",v:60},{l:"Documentazione",v:80},{l:"Velocità",v:50},{l:"Adatt.cambi",v:60}],
+   case:"Riferimento standard in qualsiasi settore. Base per costruire metodologie interne in grandi organizzazioni."
+  },
+  {id:"hy",tipo:"hybrid",col:"#7d6608",ic:"⚡",nm:"Hybrid PM",sb:"Approccio Ibrido Predittivo-Agile",bd:"Ibrido",
+   desc:"Combina elementi predittivi e Agile per adattarsi alla realtà: contratti rigidi che richiedono certezze su scope/budget, ma necessità di flessibilità nell'esecuzione. Pianificazione Waterfall + esecuzione Agile a Sprint.",
+   fasi:["Discovery & Definition: raccolta requisiti e scope (Waterfall)","Business Case e approvazione budget (Waterfall/PRINCE2)","Architecture & Design con prototipi Agile","Esecuzione in Sprint con backlog prioritizzato (Agile)","Testing e integration (combinato)","Deployment e rollout controllato (Waterfall)"],
+   ruoli:[{r:"Project Manager",d:"Tiene le redini della governance e dei contratti"},{r:"Product Owner",d:"Prioritizza il backlog e gestisce i requisiti evolutivi"},{r:"Scrum Master",d:"Facilita il processo Agile del team"},{r:"Steering Committee",d:"Governance executive come in PRINCE2/PMBOK"}],
+   arti:[{i:"📋",n:"Project Charter + Roadmap",d:"Governance predittiva + visione Agile"},{i:"📝",n:"Product Backlog",d:"Requisiti evolutivi prioritizzati"},{i:"📊",n:"Gantt + Sprint Board",d:"Schedulazione macro + esecuzione micro"},{i:"✅",n:"DoD + Gate Reviews",d:"Qualità Agile + controllo predittivo"}],
+   pro:["Si adatta alla realtà contrattuale","Flessibilità dove conta, controllo dove serve","Adatto alla transizione verso l'Agile","Stakeholder tradizionali si sentono a proprio agio","Bilancia certezze e adattabilità"],
+   con:["Rischio di prendere il peggio di entrambi","Richiede PM molto esperti e versatili","Conflitto culturale tra i due approcci","Difficile da standardizzare","Può creare confusione nei team non maturi"],
+   quando:[["Usa quando…","Evita quando…"],["Contratto fisso con esecuzione flessibile","Il contesto richiede purezza metodologica"],["Organizzazione in transizione Agile","Team senza esperienza nei due approcci"],["Stakeholder richiedono milestone formali","Il team è piccolo e informale"]],
+   tools:["Jira + MS Project","Smartsheet","Monday.com","Confluence"],
+   cert:"PMP + CSM · PRINCE2 Agile · PMI-ACP",
+   metrics:[{l:"Struttura",v:65},{l:"Flessibilità",v:70},{l:"Documentazione",v:65},{l:"Velocità",v:65},{l:"Adatt.cambi",v:72}],
+   case:"Implementazione ERP in azienda manifatturiera, digital transformation, software con contratto pubblico."
+  }
+];
+
+const KPI=[
+  {n:"Planned Value",a:"PV",f:"% lavoro pianificato × BAC",m:"Il valore del lavoro che avrebbe dovuto essere completato fino a oggi secondo il piano. Riferimento baseline.",id:"Baseline",g:false},
+  {n:"Earned Value",a:"EV",f:"% completamento reale × BAC",m:"Il valore del lavoro effettivamente completato, espresso in termini di budget pianificato. Cuore dell'EVM.",id:"= PV",g:false},
+  {n:"Actual Cost",a:"AC",f:"Costi reali sostenuti",m:"Il costo effettivo speso per il lavoro completato fino alla data di misurazione. Dato contabile reale.",id:"≤ EV",g:false},
+  {n:"Schedule Variance",a:"SV",f:"EV − PV",m:"Scostamento dalla schedulazione. SV > 0: in anticipo. SV < 0: in ritardo. Si avvicina a 0 a fine progetto.",id:"≥ 0",g:true},
+  {n:"Cost Variance",a:"CV",f:"EV − AC",m:"Scostamento dal budget. CV > 0: sotto budget. CV < 0: sopra budget. Indica l'efficienza economica.",id:"≥ 0",g:true},
+  {n:"Schedule Perf. Index",a:"SPI",f:"EV / PV",m:"Efficienza temporale. Quanti € di avanzamento per ogni € pianificato. SPI < 1 = in ritardo.",id:"≥ 1.0",g:true},
+  {n:"Cost Perf. Index",a:"CPI",f:"EV / AC",m:"Efficienza di costo. Quanti € di valore per ogni € speso. KPI più predittivo del risultato finale.",id:"≥ 1.0",g:true},
+  {n:"Estimate at Completion",a:"EAC",f:"BAC / CPI",m:"Previsione del costo totale finale basata sulle performance attuali. Alternativa: EAC = AC + ETC.",id:"≤ BAC",g:true},
+  {n:"To-Complete CPI",a:"TCPI",f:"(BAC−EV)/(BAC−AC)",m:"Il CPI da mantenere per finire nel budget originale. Se TCPI > 1.1 il recupero è improbabile.",id:"≤ 1.1",g:true},
+  {n:"Lead Time",a:"LT",f:"Data consegna − Data richiesta",m:"Tempo totale dalla richiesta alla consegna. KPI cardine in Kanban e Lean PM.",id:"Min. possibile",g:true}
+];
+
+const FC=[
+  {q:"Cos'è il Critical Path?",a:"La sequenza di attività più lunga che determina la durata minima del progetto. Le attività sul CP hanno Float = 0. Ogni ritardo si trasferisce direttamente alla data di fine."},
+  {q:"Differenza tra Risk e Issue?",a:"Un Risk è un evento incerto e futuro (potrebbe accadere). Un Issue è un problema già accaduto che richiede azione immediata. Il Risk Register traccia i rischi; l'Issue Log traccia i problemi attivi."},
+  {q:"Formula del CPI e cosa indica?",a:"CPI = EV / AC. CPI > 1: sotto budget. CPI < 1: sopra budget. Un CPI di 0.8 significa che per ogni €1 speso si produce solo €0,80 di valore."},
+  {q:"Cosa significa WBS e la regola del 100%?",a:"Work Breakdown Structure: scomposizione gerarchica del lavoro in Work Packages. La regola del 100%: la WBS deve includere tutto e solo il lavoro del progetto."},
+  {q:"Tre ruoli Scrum e responsabilità?",a:"Product Owner: gestisce e prioritizza il backlog. Scrum Master: facilita il processo e rimuove impedimenti. Development Team: cross-functional, auto-organizzato, 3-9 persone."},
+  {q:"Cosa misura l'SPI?",a:"Schedule Performance Index = EV/PV. SPI = 0.85 → per ogni ora pianificata si avanza 0,85 ore. SPI > 1 = in anticipo. SPI < 1 = in ritardo."},
+  {q:"Differenza tra Total Float e Free Float?",a:"Total Float: ritardo ammissibile senza ritardare la fine progetto. Free Float: senza ritardare l'attività successiva. Free Float ≤ Total Float. Attività critiche: entrambi = 0."},
+  {q:"Cos'è un Gate Review?",a:"Punto decisionale formale tra fasi. Si decide: Go (procedi), No Go (ferma), o Redirige. Garantisce che ogni fase soddisfi criteri prima di investire nella successiva."},
+  {q:"Cosa rappresenta la matrice RACI?",a:"Responsible (chi fa), Accountable (chi risponde — uno solo per attività), Consulted (consultato prima), Informed (informato dopo). Chiarisce ruoli e previene ambiguità."},
+  {q:"Differenza tra Baseline e Piano di Progetto?",a:"Il Piano è il documento vivo e aggiornabile. La Baseline è la versione approvata e congelata, usata come riferimento per misurare variazioni. Si modifica solo tramite Change Control."},
+  {q:"Cosa sono la Velocity e come si usa?",a:"Story points completati in uno Sprint (media ultimi 3-5). Pianificazione release: 200 story points ÷ velocity 40 = ~5 Sprint per completare."},
+  {q:"Cos'è l'EAC e come si calcola?",a:"Estimate at Completion = previsione del costo totale finale. Formula EVM: EAC = BAC / CPI (trend costante). Alternativa: EAC = AC + ETC (nuova stima bottom-up)."}
+];
+
+const QZ=[
+  {q:"Cosa succede se un'attività sul Critical Path subisce un ritardo di 3 giorni?",o:["Nulla, ha sempre del float","L'intero progetto ritarda di 3 giorni","Ritarda solo le attività dipendenti","Il PM può recuperare automaticamente"],c:1,f:"Le attività sul Critical Path hanno Float = 0. Ogni ritardo si trasferisce direttamente alla data di fine progetto."},
+  {q:"Un progetto ha CPI = 0.75. Cosa significa?",o:["È in anticipo del 25% sui tempi","Per ogni €1 speso si produce €0,75 di valore — è sopra budget","Il progetto è completato al 75%","Il budget residuo è il 75% del totale"],c:1,f:"CPI = EV/AC. CPI di 0.75 → si spende €1 per produrre €0,75 di valore. Il progetto è sopra budget del 25%."},
+  {q:"Differenza principale tra Scrum e Kanban?",o:["Scrum usa una board, Kanban no","Scrum ha Sprint fissi, Kanban ha flusso continuo","Kanban ha uno Scrum Master, Scrum no","Scrum è solo per software"],c:1,f:"Scrum lavora in Sprint a durata fissa con cerimonie definite. Kanban è flusso continuo senza iterazioni, con focus sul limitare il WIP."},
+  {q:"In una matrice RACI, chi è 'Accountable'?",o:["Chi esegue il lavoro","Chi viene solo informato","Chi risponde del risultato finale, anche se non lo esegue","Chi fornisce input e consulenza"],c:2,f:"Accountable risponde del risultato anche se non lo esegue. Per ogni attività ci deve essere UN SOLO Accountable."},
+  {q:"Cos'è la Baseline di progetto?",o:["Il piano aggiornato con le ultime modifiche","Il piano originale mai modificabile","Il piano approvato come riferimento, modificabile solo tramite change control","Il documento di scope iniziale"],c:2,f:"La Baseline è il piano approvato (scope, schedule, costi) usato come riferimento. Si modifica solo tramite Change Control formale."},
+  {q:"Quale metodologia usa Agile Release Train e PI Planning?",o:["Scrum","SAFe","PRINCE2","Kanban"],c:1,f:"SAFe introduce l'Agile Release Train (ART) e il PI Planning (Program Increment) per scalare l'Agile a livello enterprise."},
+  {q:"Formula corretta dell'EAC basata sulle performance attuali?",o:["EAC = BAC − EV","EAC = AC + ETC","EAC = BAC / CPI","EAC = PV + SV"],c:2,f:"EAC = BAC / CPI quando si assume che le performance future saranno simili a quelle attuali. È la formula EVM standard."},
+  {q:"Nel Risk Register, cosa rappresenta il punteggio di rischio?",o:["Solo la probabilità","Solo l'impatto","Il prodotto probabilità × impatto","Il costo della risposta"],c:2,f:"Risk Score = Probabilità × Impatto. Permette di prioritizzare i rischi. Punteggio alto → strategie attive: Mitigate, Transfer, Avoid, Accept."},
+  {q:"Cosa significa MoSCoW nella gestione dei requisiti?",o:["Una città, non un acronimo PM","Must/Should/Could/Won't Have","Mandatory/Optional/Suggested/Cancelled/Wanted","Must/Optimal/Standard/Core/Wishlist"],c:1,f:"MoSCoW: Must Have (non negoziabili), Should Have (importanti), Could Have (desiderabili se c'è capacità), Won't Have (esclusi per questa release)."},
+  {q:"Qual è la durata di una Milestone nel Gantt?",o:["1 giorno lavorativo","Variabile","Zero — è un punto nel tempo","La durata della fase precedente"],c:2,f:"Una Milestone ha durata = 0. Rappresenta un punto di controllo significativo. Nel Gantt si rappresenta con un diamante."},
+  {q:"In quale Knowledge Area del PMBOK si crea la WBS?",o:["Integration Management","Schedule Management","Scope Management — processo 'Create WBS'","Cost Management"],c:2,f:"Il processo 'Create WBS' appartiene a Scope Management (gruppo Pianificazione). Output: WBS e WBS Dictionary."},
+  {q:"Quale affermazione sul Free Float è corretta?",o:["È uguale al Total Float","È il ritardo ammissibile senza ritardare l'attività successiva","È sempre maggiore del Total Float","Si applica solo alle attività critiche"],c:1,f:"Free Float = ritardo senza impattare l'inizio dell'attività successiva. Total Float = senza impattare la fine progetto. Free Float ≤ Total Float."}
+];
+
+// ─── COLORS MAP ───
+const CC={Pianificazione:"#c0392b",Schedulazione:"#1a6b72",Controllo:"#4a2c8a",Agile:"#1a6b72",EVM:"#b8860b",Standard:"#1e8449",Comunicazione:"#c0392b",Rischi:"#b8860b",Organizzazione:"#4a2c8a",Processo:"#1a5276",Chiusura:"#7d6608",Avvio:"#1e8449",Prioritizzazione:"#c0392b"};
+
+// ─── GLOSSARY ───
+(function(){
+  const g=document.getElementById('gg');
+  GL.forEach((item,i)=>{
+    const c=CC[item.c]||'#888';
+    const el=document.createElement('div');
+    el.className='tc';
+    el.innerHTML=`<div class="tc-h"><div class="tc-t">${item.t}</div><span class="tc-c" style="background:${c}">${item.c}</span></div><div class="tc-hint">↓ espandi</div><div class="tc-d">${item.d}</div>`;
+    el.addEventListener('click',function(){this.classList.toggle('op');});
+    g.appendChild(el);
+  });
+})();
+
+// ─── FRAMEWORK ───
+let fwFilter='all';
+function renderFW(){
+  const l=document.getElementById('fwl');
+  l.innerHTML='';
+  const data=fwFilter==='all'?FW:FW.filter(f=>f.tipo===fwFilter);
+  data.forEach(fw=>{
+    const el=document.createElement('div');
+    el.className='fwi';
+    el.dataset.id=fw.id;
+    const mtr=fw.metrics.map(m=>`<div class="fw-row"><span class="fw-lbl">${m.l}</span><div class="fw-tr"><div class="fw-fl" style="width:${m.v}%;background:${fw.col}"></div></div><span class="fw-vl" style="color:${fw.col}">${m.v}</span></div>`).join('');
+    const ruoli=fw.ruoli.map(r=>`<div class="fw-rc"><strong>${r.r}</strong>${r.d}</div>`).join('');
+    const arti=fw.arti.map(a=>`<div class="fw-ar"><span style="font-size:15px">${a.i}</span><div><strong style="display:block;font-weight:600;font-size:11px;color:var(--ink);margin-bottom:1px">${a.n}</strong>${a.d}</div></div>`).join('');
+    const wh=fw.quando.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+    const tools=fw.tools.map(t=>`<span class="fw-tool">${t}</span>`).join('');
+    el.innerHTML=`
+    <div class="fwh" onclick="tgFW('${fw.id}')">
+      <div class="fws" style="background:${fw.col}"></div>
+      <div class="fwhc">
+        <div class="fwtg">
+          <div class="fwic" style="background:${fw.col}22">${fw.ic}</div>
+          <div><div class="fw-nm">${fw.nm}</div><div class="fw-sb">${fw.sb}</div></div>
+        </div>
+        <div class="fw-mt">
+          <span class="fw-bd" style="background:${fw.col}1a;color:${fw.col};border:1px solid ${fw.col}44">${fw.bd}</span>
+          <span class="fw-ch">▾</span>
+        </div>
+      </div>
+    </div>
+    <div class="fwb">
+      <p class="fw-dm">${fw.desc}</p>
+      <div class="fw-grid">
+        <div>
+          <div class="fw-sl">Fasi / Cerimonie</div>
+          <ul class="fwli">${fw.fasi.map(f=>`<li>${f}</li>`).join('')}</ul>
+          <div class="fw-sl mr">Ruoli Chiave</div>
+          <div class="fw-rg">${ruoli}</div>
+          <div class="fw-sl mr">Artefatti Principali</div>
+          <div class="fw-al">${arti}</div>
+        </div>
+        <div>
+          <div class="fw-sl">Pro & Contro</div>
+          <div class="pc">
+            <div class="pro"><strong>✓ Punti di forza</strong><ul>${fw.pro.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+            <div class="con"><strong>✗ Limitazioni</strong><ul>${fw.con.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+          </div>
+          <div class="fw-sl mr">Quando usarlo</div>
+          <table class="fw-wt">${wh}</table>
+          <div class="fw-sl mr">Radar idoneità (0–100)</div>
+          <div class="fw-bar2">${mtr}</div>
+          <div class="fw-sl mr">Tool comuni</div>
+          <div class="fw-tools">${tools}</div>
+          <div class="fw-sl mr">Certificazioni</div>
+          <div class="fw-cr">🎓 ${fw.cert}</div>
+          <div class="fw-sl mr">Caso reale</div>
+          <p style="font-size:12px;color:var(--text);line-height:1.6;font-style:italic">"${fw.case}"</p>
+        </div>
+      </div>
+    </div>`;
+    l.appendChild(el);
+  });
+}
+function tgFW(id){document.querySelector(`.fwi[data-id="${id}"]`).classList.toggle('op');}
+function ffilt(t,btn){fwFilter=t;document.querySelectorAll('.fwf').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderFW();}
+renderFW();
+
+// ─── KPI ───
+(function(){
+  const b=document.getElementById('kb');
+  KPI.forEach(k=>{
+    b.innerHTML+=`<tr><td><div class="kn">${k.n}</div><div class="ka">${k.a}</div></td><td><span class="kf">${k.f}</span></td><td style="font-size:12px">${k.m}</td><td><span class="ki ${k.g?'g':'r'}">${k.id}</span></td></tr>`;
+  });
+})();
+
+// ─── FLASHCARD ───
+let fci=0,fcfl=false;
+(function(){
+  const d=document.getElementById('fcdots');
+  FC.forEach((_,i)=>{
+    const dot=document.createElement('div');
+    dot.className='fc-dot'+(i===0?' on':'');
+    dot.onclick=()=>{fci=i;rfcc();};
+    d.appendChild(dot);
+  });
+  rfcc();
+})();
+function rfcc(){
+  document.getElementById('fcq').textContent=FC[fci].q;
+  document.getElementById('fca').textContent=FC[fci].a;
+  document.getElementById('fcctr').textContent=`${fci+1} di ${FC.length}`;
+  document.getElementById('fcinn').classList.remove('flip');
+  fcfl=false;
+  document.querySelectorAll('.fc-dot').forEach((d,i)=>d.classList.toggle('on',i===fci));
+}
+function fcflip(){fcfl=!fcfl;document.getElementById('fcinn').classList.toggle('flip',fcfl);}
+function fcn(d){fci=(fci+d+FC.length)%FC.length;rfcc();}
+
+// ─── QUIZ ───
+let qi=0,sc=0,ans=false;
+renderQ();
+function renderQ(){
+  if(qi>=QZ.length){showR();return;}
+  ans=false;
+  const q=QZ[qi];
+  document.getElementById('qn').textContent=`Domanda ${qi+1} di ${QZ.length}`;
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qpf').style.width=`${qi/QZ.length*100}%`;
+  document.getElementById('qpl').textContent=`${qi}/${QZ.length}`;
+  document.getElementById('qsp').textContent=`✓ ${sc}`;
+  document.getElementById('qfb').className='qfb';
+  document.getElementById('qnx').disabled=true;
+  const opts=document.getElementById('qopts');
+  opts.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='ob';b.textContent=o;
+    b.onclick=()=>selA(i,q.c,q.f);
+    opts.appendChild(b);
+  });
+}
+function selA(s,c,f){
+  if(ans)return;ans=true;
+  document.querySelectorAll('.ob').forEach((b,i)=>{b.disabled=true;if(i===c)b.classList.add('cor');if(i===s&&s!==c)b.classList.add('wr');});
+  if(s===c)sc++;
+  const fb=document.getElementById('qfb');
+  fb.textContent=f;fb.className='qfb on';
+  document.getElementById('qnx').disabled=false;
+}
+function qnext(){qi++;renderQ();}
+function showR(){
+  document.getElementById('qmain').style.display='none';
+  document.getElementById('qres').style.display='block';
+  const p=Math.round(sc/QZ.length*100);
+  document.getElementById('qrc').textContent=`${sc}/${QZ.length}`;
+  document.getElementById('qrc').style.borderColor=p>=75?'var(--sage)':p>=50?'var(--gold)':'var(--rust)';
+  const hh=['Ottimo inizio!','Buone basi!','Solida preparazione!','Quasi perfetto!','Perfetto!'];
+  const hm=['Riparti da Glossario e Flashcard per consolidare le basi.','Conosci i fondamentali. Approfondisci EVM e Framework.','Buona preparazione! Rivedi le domande sbagliate.','Pochissime lacune. Sei pronto per una certificazione PM!','Padronanza totale. Considera PMP o CSM!'];
+  document.getElementById('qrh').textContent=hh[Math.min(4,Math.floor(p/25))];
+  document.getElementById('qrs').textContent=hm[Math.min(4,Math.floor(p/25))];
+}
+function qreset(){qi=0;sc=0;ans=false;document.getElementById('qmain').style.display='block';document.getElementById('qres').style.display='none';renderQ();}
+
+// ─── TABS ───
+function sw(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
